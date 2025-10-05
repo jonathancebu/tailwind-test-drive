@@ -2,6 +2,9 @@
     --card-columns: 1;
 }
 
+/* custom properties. Defines the property of "card-columns" */
+
+
 * {
     box-sizing: border-box;
 }
@@ -33,10 +36,12 @@ footer {
 
 div.container {
     display: grid;
+    /* formats the class class container as a grid  */
     gap: 1.5rem;
     /*     grid-template-columns: 1fr 1fr 1fr; */
     /*     grid-template-columns: repeat(3, 1fr);*/
     grid-template-columns: repeat(var(--card-columns), 1fr);
+    /* uses the custom property card-columns defined above. */
 }
 
 div.card {
@@ -50,9 +55,14 @@ div.card {
 .card h2 {
     margin-block-start: 0;
 }
+/* formatting for h2 under each class of card */
+
 
 @media screen and (min-width: 800px) {
     :root {
         --card-columns: 3;
     }
+    /* uses the custom property define at the top. So for screens >800px, card columns will be set to 3 */
+    /* allows for media query. Displays 3 columns when screen is at least 800px wide */
+    /* could also use div.container and then grid-template-columns: repeat(3, 1fr) */
 }
